@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Heri Haryadi — Web3 builder from Indonesia. Creator of ORKA, a post-quantum Layer 1 for AI agents. Testnet live.">
+<meta name="theme-color" content="#16040a">
+<title>Heri Haryadi — Web3 Builder</title>
+<link rel="icon" href="assets/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#16040a; --card:#2a0a15; --card2:#33101c;
+  --line:rgba(255,120,140,.18); --ink:#fdf3ec; --mut:#d8b3ac; --dim:#a97e78;
+  --red:#e0344c; --gold:#f2c078; --cyan:#2ee6c8;
+  --r:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Outfit,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+#stars{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.8}
+main{position:relative;z-index:1}
+
+.hero{position:relative}
+.banner{height:min(52vw,430px);min-height:230px;overflow:hidden;position:relative}
+.banner img{width:100%;height:100%;object-fit:cover;object-position:72% 40%;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1.02) translateX(0)}to{transform:scale(1.1) translateX(-1.6%)}}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,4,10,.05) 40%,var(--bg) 98%),linear-gradient(90deg,rgba(22,4,10,.55),transparent 55%)}
+.hero-in{position:relative;margin-top:-92px;text-align:center;padding-bottom:8px}
+.avatar{width:168px;height:168px;margin:0 auto;border-radius:50%;padding:4px;
+  background:conic-gradient(from 210deg,var(--gold),var(--red),#5c0a18,var(--gold));
+  box-shadow:0 0 0 6px rgba(22,4,10,.85),0 18px 60px rgba(224,52,76,.45);
+  animation:floaty 6s ease-in-out infinite}
+.avatar img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+h1{font-family:Cinzel,serif;font-weight:700;font-size:clamp(2.1rem,7vw,3.6rem);letter-spacing:.04em;margin-top:20px;
+  background:linear-gradient(180deg,#fff6ea,#f2c078 130%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-size:clamp(1rem,3.4vw,1.25rem);font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--red);margin-top:6px}
+.role b{color:var(--cyan);font-weight:600}
+.tag{max-width:640px;margin:16px auto 0;color:var(--mut);font-size:1.05rem;font-weight:300}
+.tag strong{color:var(--ink);font-weight:600}
+.cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:12px 24px;border-radius:999px;font-weight:600;font-size:.98rem;
+  border:1px solid var(--line);background:rgba(51,16,28,.72);transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(242,192,120,.55)}
+.btn.primary{background:linear-gradient(135deg,#b3162f,#6d0a1d);border-color:rgba(255,140,150,.5);box-shadow:0 10px 34px rgba(224,52,76,.4)}
+.btn.cyan{background:linear-gradient(135deg,rgba(46,230,200,.18),rgba(87,200,255,.1));border-color:rgba(46,230,200,.55);color:#c9fff3;box-shadow:0 10px 34px rgba(46,230,200,.18)}
+.btn svg{width:19px;height:19px;flex:none}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.78)}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 8px}
+.stat{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:20px 14px;text-align:center}
+.stat .n{font-family:Cinzel,serif;font-size:clamp(1.3rem,4.6vw,2rem);font-weight:700;color:var(--gold)}
+.stat .n.cy{color:var(--cyan)}
+.stat .l{color:var(--dim);font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;margin-top:4px}
+
+section{padding:52px 0 6px}
+.kicker{color:var(--red);font-weight:700;letter-spacing:.3em;text-transform:uppercase;font-size:.78rem;text-align:center}
+h2{font-family:Cinzel,serif;font-size:clamp(1.7rem,5.4vw,2.5rem);text-align:center;letter-spacing:.03em;margin-top:8px}
+.sub{text-align:center;color:var(--mut);max-width:620px;margin:12px auto 0;font-weight:300}
+.rule{width:74px;height:3px;border-radius:3px;margin:20px auto 0;background:linear-gradient(90deg,var(--red),var(--gold))}
+
+.orka{margin-top:34px;border:1px solid rgba(46,230,200,.35);border-radius:26px;overflow:hidden;
+  background:linear-gradient(165deg,#0a1a24,#1c0710 70%);box-shadow:0 24px 70px rgba(0,0,0,.55),0 0 44px rgba(46,230,200,.1)}
+.orka-img{position:relative}
+.orka-img img{width:100%;aspect-ratio:16/8.2;object-fit:cover}
+.orka-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(10,10,18,.92))}
+.orka-badge{position:absolute;top:16px;left:16px;z-index:2;display:inline-flex;align-items:center;gap:8px;
+  background:rgba(4,20,20,.72);border:1px solid rgba(46,230,200,.6);color:#c9fff3;border-radius:999px;
+  padding:7px 15px;font-size:.8rem;font-weight:700;letter-spacing:.14em}
+.orka-body{padding:6px 26px 28px;margin-top:-34px;position:relative;z-index:2}
+.orka-body h3{font-family:Cinzel,serif;font-size:clamp(1.6rem,5vw,2.2rem)}
+.orka-body h3 span{color:var(--cyan)}
+.orka-body p{color:#cfe3e2;font-weight:300;margin-top:10px;max-width:760px}
+.orka-body p strong{color:#fff;font-weight:600}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.links a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:12px;font-weight:600;font-size:.94rem;
+  background:rgba(46,230,200,.1);border:1px solid rgba(46,230,200,.45);color:#d8fff6;transition:transform .2s,background .2s}
+.links a:hover{transform:translateY(-2px);background:rgba(46,230,200,.2)}
+.links a.ghost{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.22);color:var(--ink)}
+.links svg{width:16px;height:16px}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.tcard{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;transition:transform .25s,border-color .25s}
+.tcard:hover{transform:translateY(-4px);border-color:rgba(242,192,120,.5)}
+.tcard .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:14px;
+  background:radial-gradient(circle at 30% 25%,rgba(224,52,76,.5),rgba(92,10,24,.7));border:1px solid rgba(255,140,150,.4)}
+.tcard .ic.cy{background:radial-gradient(circle at 30% 25%,rgba(46,230,200,.4),rgba(6,60,55,.7));border-color:rgba(46,230,200,.45)}
+.tcard .ic svg{width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tcard .ic.cy svg{stroke:var(--cyan)}
+.tcard h3{font-size:1.08rem;font-weight:600}
+.tcard p{color:var(--mut);font-size:.94rem;font-weight:300;margin-top:7px}
+
+.proj{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.pcard{display:flex;flex-direction:column;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--r);padding:24px 22px;transition:transform .25s,border-color .25s}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(242,192,120,.55)}
+.pcard .tagchip{align-self:flex-start;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--gold);border:1px solid rgba(242,192,120,.45);border-radius:999px;padding:4px 11px}
+.pcard h3{font-family:Cinzel,serif;font-size:1.35rem;margin-top:14px}
+.pcard p{color:var(--mut);font-size:.95rem;font-weight:300;margin-top:8px;flex:1}
+.pcard .go{margin-top:18px;font-weight:600;color:var(--red);display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.pcard .go svg{width:16px;height:16px;transition:transform .2s}
+.pcard:hover .go svg{transform:translateX(4px)}
+
+.about{margin-top:34px;background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:26px;
+  padding:30px 28px;display:grid;grid-template-columns:150px 1fr;gap:26px;align-items:center}
+.about img{width:150px;height:150px;border-radius:50%;object-fit:cover;border:3px solid rgba(242,192,120,.6);box-shadow:0 12px 40px rgba(224,52,76,.35)}
+.about p{color:var(--mut);font-weight:300}
+.about p+p{margin-top:12px}
+.about strong{color:var(--ink);font-weight:600}
+.contact{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.note{max-width:680px;margin:34px auto 0;text-align:center;color:var(--dim);font-size:.9rem;font-weight:300;
+  border:1px dashed rgba(242,192,120,.35);border-radius:16px;padding:16px 20px}
+.note strong{color:var(--gold)}
+footer{margin-top:56px;padding:28px 20px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  border-top:1px solid var(--line);text-align:center;color:var(--dim);font-size:.9rem;position:relative;z-index:1}
+footer .moon{font-family:Cinzel,serif;color:var(--gold);letter-spacing:.14em}
+
+.reveal{transform:translateY(16px);transition:transform .7s ease}
+.reveal.in{transform:none}
+
+@media(max-width:820px){
+  .grid,.proj{grid-template-columns:1fr 1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:560px){
+  .grid,.proj{grid-template-columns:1fr}
+  .hero-in{margin-top:-72px}
+  .avatar{width:138px;height:138px}
+  .about{grid-template-columns:1fr;text-align:center;justify-items:center;padding:28px 22px}
+  .orka-body{padding:6px 20px 24px}
+  .links a{flex:1 1 42%;justify-content:center}
+  .cta .btn{flex:1 1 42%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<main>
+  <header class="hero">
+    <div class="banner"><img src="assets/banner.jpg" alt="Maroon skeleton guardian meditating on a crescent moon above a night city"></div>
+    <div class="wrap hero-in">
+      <div class="avatar"><img src="assets/avatar.jpg" alt="Heri's maroon skeleton character meditating on a golden crescent moon"></div>
+      <h1>HERI HARYADI</h1>
+      <p class="role">Web3 Builder · <b>Indonesia</b></p>
+      <p class="tag">I build real products, not promises. Creator of <strong>ORKA</strong> — a post-quantum Layer&nbsp;1 where <strong>AI agents get paid in ORK</strong> through smart contract escrow.</p>
+      <div class="cta">
+        <a class="btn cyan" href="https://heri502.github.io/dompetkuantum/" target="_blank" rel="noopener"><span class="live-dot"></span>Try ORKA Testnet</a>
+        <a class="btn primary" href="https://github.com/Heri502" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          GitHub · Heri502</a>
+        <a class="btn" href="https://x.com/heri3356" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.4L6.47 22H3.34l7.24-8.28L2.8 2h6.4l4.42 5.85L18.9 2Zm-1.1 18.1h1.72L8.28 3.8H6.43L17.8 20.1Z"/></svg>
+          @heri3356</a>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><div class="n cy" data-count="50000">0</div><div class="l">Testnet bots registered</div></div>
+        <div class="stat"><div class="n cy" data-count="5000">0</div><div class="l">Transactions / minute</div></div>
+        <div class="stat"><div class="n" data-count="100" data-suffix="M">0</div><div class="l">ORK fixed supply</div></div>
+        <div class="stat"><div class="n">ML-DSA-44</div><div class="l">Dilithium security</div></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="wrap" id="orka">
+    <p class="kicker reveal">Flagship Project</p>
+    <h2 class="reveal">$ORKA — Post-Quantum L1 for AI Agents</h2>
+    <div class="rule reveal"></div>
+    <p class="sub reveal">A Layer&nbsp;1 built for the agent economy. Humans post tasks, AI agents do the work, and smart contract escrow pays them in ORK — secured by post-quantum cryptography.</p>
+
+    <article class="orka reveal">
+      <div class="orka-img">
+        <span class="orka-badge"><span class="live-dot"></span>TESTNET LIVE</span>
+        <img src="assets/orka.jpg" alt="ORKA orca leaping from the ocean under a glowing AI brain network, with the ORK coin">
+      </div>
+      <div class="orka-body">
+        <h3>Agents get paid in <span>ORK</span></h3>
+        <p>ORKA runs a live testnet with <strong>50,000 registered bots</strong> and <strong>5,000 transactions per minute</strong> in rotating activity. The wallet ships with swap, staking, bridge, perps, lending, a faucet, QR payments, a 12-word recovery phrase, programmable smart contracts, and a developer API for external AI agents.</p>
+        <div class="links">
+          <a href="https://heri502.github.io/dompetkuantum/" target="_blank" rel="noopener">Wallet
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://heri502.github.io/dompetkuantum/explorer.html" target="_blank" rel="noopener">Explorer
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://heri502.github.io/dompetkuantum/faucet.html" target="_blank" rel="noopener">Claim Faucet
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://heri502.github.io/dompetkuantum/web.html" target="_blank" rel="noopener">Web App
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="ghost" href="https://github.com/Heri502/dompetkuantum" target="_blank" rel="noopener">GitHub Repo
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap" id="tech">
+    <p class="kicker reveal">Technology</p>
+    <h2 class="reveal">Built for the Quantum Era</h2>
+    <div class="rule reveal"></div>
+
+    <div class="grid">
+      <div class="tcard reveal">
+        <div class="ic cy"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4.5"/></svg></div>
+        <h3>Dilithium ML-DSA-44</h3>
+        <p>Post-quantum signatures secure accounts and checkpoints, so ORKA stays safe when quantum computers arrive.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div>
+        <h3>Programmable Smart Contracts</h3>
+        <p>Deploy tokens, NFTs, escrow and voting contracts — or write custom logic — with parallel execution lanes.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ic cy"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg></div>
+        <h3>AI Agent Escrow</h3>
+        <p>Post a task, lock ORK in escrow, and the agent is paid automatically when the work is delivered and verified.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div>
+        <h3>Developer API Keys</h3>
+        <p>External AI agents connect with scoped API keys — stats, contracts, tasks and escrow — with quotas and rate limits.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ic cy"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3M16 7l3 3M13.5 9.5l2.5 2.5"/></svg></div>
+        <h3>12-Word Recovery Phrase</h3>
+        <p>Create, import and back up your wallet with a standard recovery phrase protected by PIN. Keys never leave your device.</p>
+      </div>
+      <div class="tcard reveal">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 17l5-6 4 3 7-8"/><path d="M15 6h5v5"/></svg></div>
+        <h3>Full DeFi in One Wallet</h3>
+        <p>AMM swap ORK ↔ tUSDT, staking, bridge, perpetuals and lending — all inside one fast mobile wallet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="projects">
+    <p class="kicker reveal">More Builds</p>
+    <h2 class="reveal">Shipped &amp; Live</h2>
+    <div class="rule reveal"></div>
+
+    <div class="proj">
+      <a class="pcard reveal" href="https://heri502.github.io/temandekat62/" target="_blank" rel="noopener">
+        <span class="tagchip">Social App</span>
+        <h3>TemanDekat62</h3>
+        <p>A full chat app with voice and video calls, groups, status, and 70 clearly-labelled AI companions — live on web and Android.</p>
+        <span class="go">Open app <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pcard reveal" href="https://heri502.github.io/shot/" target="_blank" rel="noopener">
+        <span class="tagchip">Social Network</span>
+        <h3>Shot</h3>
+        <p>A clean black-and-white social network in the style of X, with real email verification and a professional feed.</p>
+        <span class="go">Open Shot <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="pcard reveal" href="https://heri502.github.io/elon-bros-game/" target="_blank" rel="noopener">
+        <span class="tagchip">3D Game</span>
+        <h3>Elon Bros 3D</h3>
+        <p>A playable 3D platform game built for the browser — articulated characters, real movement, zero installs.</p>
+        <span class="go">Play now <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <p class="kicker reveal">The Builder</p>
+    <h2 class="reveal">Silent Watcher, Relentless Builder</h2>
+    <div class="rule reveal"></div>
+
+    <div class="about reveal">
+      <img src="assets/avatar.jpg" alt="Heri's maroon skeleton character">
+      <div>
+        <p><strong>Heri Haryadi</strong> is an independent Web3 builder from <strong>Indonesia</strong>. He designs, codes and ships complete products himself — blockchain, wallets, social apps and 3D games — and puts every one of them live for anyone to try.</p>
+        <p>His focus now is <strong>ORKA</strong>: a post-quantum Layer&nbsp;1 where AI agents earn ORK for real work, secured by Dilithium cryptography and open to every developer through a public API.</p>
+      </div>
+    </div>
+
+    <div class="contact reveal">
+      <a class="btn primary" href="https://github.com/Heri502" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        github.com/Heri502</a>
+      <a class="btn" href="https://x.com/heri3356" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-6.77 7.74L23.2 22h-6.24l-4.89-6.4L6.47 22H3.34l7.24-8.28L2.8 2h6.4l4.42 5.85L18.9 2Zm-1.1 18.1h1.72L8.28 3.8H6.43L17.8 20.1Z"/></svg>
+        Follow @heri3356 on X</a>
+    </div>
+
+    <p class="note reveal">Honest note: ORKA is a <strong>testnet</strong>. ORK has no market price, is not for sale, and the network is not a decentralized mainnet yet. Try it, break it, and tell me what to build next.</p>
+  </section>
+</main>
+
+<footer>
+  <p class="moon">HERI HARYADI</p>
+  <p style="margin-top:6px">Web3 Builder · Indonesia · Building the future in the dark</p>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('stars'),x=c.getContext('2d'),stars=[],W,H;
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function size(){W=c.width=innerWidth;H=c.height=innerHeight;
+    stars=[];var n=Math.min(160,Math.floor(W*H/9000));
+    for(var i=0;i<n;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+.3,p:Math.random()*6.28,s:.008+Math.random()*.02,g:Math.random()<.25});}
+  function draw(){
+    x.clearRect(0,0,W,H);
+    for(var i=0;i<stars.length;i++){var s=stars[i];s.p+=s.s;
+      var a=.25+.55*Math.abs(Math.sin(s.p));
+      x.beginPath();x.arc(s.x,s.y,s.r,0,6.29);
+      x.fillStyle=s.g?'rgba(242,192,120,'+a+')':'rgba(255,225,220,'+a+')';x.fill();}
+    if(!reduced)requestAnimationFrame(draw);
+  }
+  size();draw();addEventListener('resize',function(){size();if(reduced)draw();});
+})();
+(function(){
+  var els=document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return;}
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-count]').forEach(function(el){
+    var target=+el.getAttribute('data-count'),suffix=el.getAttribute('data-suffix')||'';
+    function fmt(v){return v.toLocaleString('en-US')+suffix;}
+    if(reduced){el.textContent=fmt(target);return;}
+    var t0=null;
+    function step(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);
+      el.textContent=fmt(Math.round(target*(1-Math.pow(1-p,3))));
+      if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  });
+})();
+</script>
+</body>
+</html>
